@@ -1,147 +1,99 @@
-/* Scoped reset for /forGma only */
-html:has(.for-gma-root),
-html:has(.for-gma-root) body {
+/* Scoped to /forGma */
+html:has(.gma-root),
+html:has(.gma-root) body {
   margin: 0;
-  padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.for-gma-root {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  background: #e8e4dc;
-}
-
-.for-gma-red-count {
-  position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 10;
-  font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: 3rem;
-  line-height: 1;
-  color: #3d2020;
-  pointer-events: none;
-}
-
-.for-gma-green-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    165deg,
-    #e4f5df 0%,
-    #c8ebc0 45%,
-    #a8d9a0 100%
-  );
-  transition: opacity 1s ease;
-}
-
-.for-gma-root.is-celebration .for-gma-green-bg {
-  opacity: 1;
-}
-
-.for-gma-grid {
-  position: relative;
-  z-index: 0;
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  gap: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.for-gma-cell {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: #f5f2eb;
-  touch-action: manipulation;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  -webkit-appearance: none;
-  appearance: none;
-  transition: background-color 0.15s ease;
+  background: #b9c98a;
 }
 
-.for-gma-cell:disabled {
-  cursor: default;
+.gma-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: #b9c98a;
+  background-size: cover;
+  background-position: center;
+}
+
+.gma-root img {
   pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.for-gma-cell.is-red {
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.for-gma-cell.is-red,
-.for-gma-cell.is-blue {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f2eb;
-}
-
-.for-gma-cell.is-blue {
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.for-gma-cell-img {
-  width: 93%;
-  height: 93%;
-  object-fit: contain;
-  pointer-events: none;
-  transition: filter 0.4s ease, opacity 0.4s ease;
-}
-
-.for-gma-cell-img.is-pulse {
-  animation: for-gma-revitalize 0.45s ease;
-}
-
-@keyframes for-gma-revitalize {
-  0% {
-    transform: scale(1);
-  }
-  45% {
-    transform: scale(1.12);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-/* Butterfly overlay (used only if ButterflyOverlay is mounted) */
-.for-gma-butterfly {
+/* one plant, standing on its spot. Taps are handled by the whole garden (nearest flower) */
+.gma-spot {
   position: absolute;
-  z-index: 3;
-  width: clamp(48px, 10vw, 72px);
-  height: clamp(48px, 10vw, 72px);
+  width: max-content; /* or it gets squeezed near the right edge */
+  transform: translate(-50%, -100%);
+  transition: opacity 0.8s ease-out;
   pointer-events: none;
-  will-change: transform;
 }
 
-.for-gma-butterfly img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* placed by the bottom-centre, where it meets the ground */
+.gma-grass {
+  position: absolute;
+  max-width: none;
+}
+
+.gma-foot {
+  position: absolute;
+  left: 50%;
+  bottom: -0.6vmin;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.gma-plant {
+  display: block;
+  width: auto;
+  max-width: none;
+  transform-origin: 50% 100%;
+  animation: gma-grow 0.9s ease-out both;
+}
+.gma-plant.stage-1 {
+  animation: gma-sprout 1.4s ease-out both;
+}
+/* a flower in bloom sways a little, as if in a breeze */
+.gma-plant.stage-4 {
+  animation: gma-bloom 1s ease-out both, gma-sway 5s ease-in-out 1s infinite;
+}
+
+@keyframes gma-sprout {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes gma-grow {
+  from { transform: scale(0.92); }
+  to { transform: scale(1); }
+}
+@keyframes gma-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.5deg); }
+  75% { transform: rotate(1.5deg); }
+}
+@keyframes gma-bloom {
+  0% { transform: scale(0.88); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* a zero-size point at the body; the wings hang off it */
+.gma-butterfly {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gma-plant.stage-4 { animation: none; }
 }

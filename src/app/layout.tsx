@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -14,9 +14,20 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Khet 2.0 — Laser Chess",
-  description:
-    "Browser-based Khet / Laser Chess on a 10×8 board with laser tracing and AI.",
+  title: "Garden",
+  robots: { index: false, follow: false },
+  manifest: "/forGma/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Garden", statusBarStyle: "default" },
+  icons: { icon: "/forGma/icon-192.png", apple: "/forGma/apple-touch-icon.png" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#b9c98a",
 };
 
 export default function RootLayout({

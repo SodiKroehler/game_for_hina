@@ -1,0 +1,14 @@
+{
+  "name": "Garden",
+  "short_name": "Garden",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#b9c98a",
+  "theme_color": "#b9c98a",
+  "icons": [
+    { "src": "/forGma/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/forGma/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
